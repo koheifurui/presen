@@ -26,6 +26,6 @@ export async function askClaude(system: string, user: string, maxTokens = 1200):
 export function extractJson<T>(text: string): T {
   const start = text.indexOf("{");
   const end = text.lastIndexOf("}");
-  if (start < 0 || end < 0) throw new Error("JSONを読み取れませんでした");
+  if (start < 0 || end < 0) throw new Error("JSONを読み取れませんでした: " + text.slice(0, 300));
   return JSON.parse(text.slice(start, end + 1)) as T;
 }
