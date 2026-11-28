@@ -29,6 +29,6 @@ type Out = {
     const hint = `結論：${o.point} ／ 理由：${o.reason} ／ 具体例：${o.example} ／ まとめ：${o.summary}`;
     return Response.json({ topic: o.topic, hint, explain: o.explain });
   } catch (e) {
-    return Response.json({ error: (e as Error).message }, { status: 500 }); 一番下が「}」2行で終わっているか確認してくださいね。できたら2つ目に進みます。
+    return Response.json({ error: (e as Error).message }, { status: 500 }); 
 }
 }
