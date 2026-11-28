@@ -23,7 +23,7 @@ export async function POST(req: Request) {
       `興味・仕事領域: ${interests.join("、") || "ビジネス全般"}`,
       `最近出たお題（重複させない）: ${(recent || []).join(" / ") || "なし"}`,
     ].join("\n");
-    const text = await askClaude(system, user, 500);
+    const text = await askClaude(system, user, 2000);
     const o = extractJson<Out>(text);
     const hint = `結論：${o.point} ／ 理由：${o.reason} ／ 具体例：${o.example} ／ まとめ：${o.summary}`;
     return Response.json({ topic: o.topic, hint });
