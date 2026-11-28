@@ -1,23 +1,30 @@
 import { askClaude, extractJson } from "@/lib/claude";
 
-export async function POST(req: Request) {
+type Out = {
+  topic: string;
+  point: string;
+  reason: string;
+  example: string;
+  summary: string; export async function POST(req: Request) {
   try {
     const { interests, recent } = (await req.json()) as { interests: string[]; recent?: string[] };
     const system = [
-      "あなたはプレゼン練習のコーチです。ユーザーの興味・仕事領域に関わる、実在するテーマや概念について、1分で口頭説明する練習用のお題を1つ出します。",
+      "あなたはプレゼン練習のコーチです。ユーザーの興味・仕事領域から、学びながら1分で人に説明する練習用のお題を1つ出します。",
+      "ユーザーは事前知識がなくてもよい。話の材料となるPREP法の4要素を、キーワードや短いフレーズ（各30字以内）で渡し、それを見ながら自分の言葉で話を組み立てられるようにする。",
       "ルール:",
-      "- 架空の会社・商品・状況を想定させない。ユーザー自身の知識と考えで話せるものにする",
-      "- 形式は「〇〇とは何かを説明してください」「〇〇を現代の生き方や仕事に生かす利点を教えてください」「〇〇についてあなたの考えを述べてください」など",
-      "- 結論を一言で言える具体的な問いにする",
-      '出力はJSONのみ: {"topic":"お題","hint":"話す観点のヒント1文"}',
+      "- 架空の会社・商品・状況は使わない。実在するテーマや概念にする",
+      "- 内容は正確に。学びになる具体的な事実や例を入れる",
+      '出力はJSONのみ: {"topic":"お題","point":"結論のキーワード","reason":"理由のキーワード","example":"具体例のキーワード","summary":"まとめのキーワード"}',
     ].join("\n");
     const user = [
       `興味・仕事領域: ${interests.join("、") || "ビジネス全般"}`,
       `最近出たお題（重複させない）: ${(recent || []).join(" / ") || "なし"}`,
     ].join("\n");
-    const text = await askClaude(system, user, 300);
-    return Response.json(extractJson<{ topic: string; hint: string }>(text));
+    const text = await askClaude(system, user, 500);
+    const o = extractJson<Out>(text);
+    const hint = `結論：${o.point} ／ 理由：${o.reason} ／ 具体例：${o.example} ／ まとめ：${o.summary}`;
+    return Response.json({ topic: o.topic, hint });
   } catch (e) {
-    return Response.json({ error: (e as Error).message }, { status: 500 });
-    }
+    return Response.json({ error: (e as Error).message }, { status: 500 }); 今回は閉じかっこまで全部入っているので、そのまま貼ってコミットするだけで大丈夫です。
   }
+}
