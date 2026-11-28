@@ -5,7 +5,10 @@ type Out = {
   point: string;
   reason: string;
   example: string;
-  summary: string; export async function POST(req: Request) {
+  summary: string;
+};
+
+export async function POST(req: Request) {
   try {
     const { interests, recent } = (await req.json()) as { interests: string[]; recent?: string[] };
     const system = [
@@ -25,6 +28,6 @@ type Out = {
     const hint = `結論：${o.point} ／ 理由：${o.reason} ／ 具体例：${o.example} ／ まとめ：${o.summary}`;
     return Response.json({ topic: o.topic, hint });
   } catch (e) {
-    return Response.json({ error: (e as Error).message }, { status: 500 }); 今回は閉じかっこまで全部入っているので、そのまま貼ってコミットするだけで大丈夫です。
+    return Response.json({ error: (e as Error).message }, { status: 500 });
   }
 }
