@@ -182,7 +182,7 @@ export default function Home() {
         {topic ? (
           <>
             <p className="topic">{topic.topic}</p>
-            <p className="hint">{topic.hint}</p>
+                        <div style={{ display: "grid", gap: 8, margin: "8px 0" }}>{topic.hint.split(" ／ ").map((s) => { const [k, ...v] = s.split("："); return (<div key={k} style={{ background: "#f6f5f2", borderRadius: 10, padding: "10px 12px" }}><div style={{ fontSize: 12, color: "#888" }}>{k}</div><div style={{ fontSize: 15, fontWeight: 600 }}>{v.join("：")}</div></div>); })}</div>
             {topic.explain && (<details><summary>解説を見る</summary><p className="hint">{topic.explain}</p></details>)}
           </>
         ) : (
