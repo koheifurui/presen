@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Feedback } from "./api/feedback/route";
 
-type Topic = { topic: string; hint: string };
+type Topic = { topic: string; hint: string; explain?: string };
 type Record = {
   date: string;
   topic: string;
@@ -183,6 +183,7 @@ export default function Home() {
           <>
             <p className="topic">{topic.topic}</p>
             <p className="hint">{topic.hint}</p>
+            {topic.explain && (<details><summary>解説を見る</summary><p className="hint">{topic.explain}</p></details>)}
           </>
         ) : (
           <p className="hint">ボタンを押すとお題が出ます。</p>
