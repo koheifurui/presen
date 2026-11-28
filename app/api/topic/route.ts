@@ -6,8 +6,9 @@ type Out = {
   reason: string;
   example: string;
   summary: string;
-  explain: string; export async function POST(req: Request) {
+  explain: string; 
   };
+  export async function POST(req: Request) {
   try {
     const { interests, recent } = (await req.json()) as { interests: string[]; recent?: string[] };
     const system = [
